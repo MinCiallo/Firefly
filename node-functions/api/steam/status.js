@@ -87,7 +87,35 @@ function json(body, status, cacheable) {
 }
 
 export async function onRequestGet(context) {
-	const id = new URL(context.request.url).searchParams.get("id")?.trim() || "";
+	const params = new URL(context.request.url).searchParams;
+
+	// 临时探测：确认函数所在节点是否有外网、Steam 是否可达
+	if (params.has("probe")) {
+		const targets = [
+			"https://www.baidu.com",
+			"https://steamcommunity.com/id/MinCiallo/",
+		];
+		const results = await Promise.all(
+			targets.map(async (target) => {
+				try {
+					const res = await fetch(target, {
+						headers: { "user-agent": USER_AGENT },
+						signal: AbortSignal.timeout(REQUEST_TIMEOUT),
+					});
+					return { target, status: res.status };
+				} catch (e) {
+					return {
+						target,
+						error: e?.message || String(e),
+						cause: e?.cause?.code || String(e?.cause || ""),
+					};
+				}
+			}),
+		);
+		return json({ probe: results }, 200, false);
+	}
+
+	const id = params.get("id")?.trim() || "";
 	if (!PROFILE_ID_PATTERN.test(id)) {
 		return json({ error: "invalid profile id" }, 400, false);
 	}
