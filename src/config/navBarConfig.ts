@@ -57,12 +57,12 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 				icon: "material-symbols:mail",
 			},
 
-			// 最近在听
-			{
-				name: "最近在听",
-				url: "/music/",
-				icon: "material-symbols:music-note",
-			},
+			// 最近在听（Last.fm 需 Pro、Spotify 需 Premium，暂时下线）
+			// {
+			// 	name: "最近在听",
+			// 	url: "/music/",
+			// 	icon: "material-symbols:music-note",
+			// },
 
 			// 根据配置决定是否添加赞助，在siteConfig关闭pages.sponsor时导航栏不显示赞助
 			...(siteConfig.pages.sponsor ? [LinkPreset.Sponsor] : []),
