@@ -67,8 +67,8 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 		{
 			// 组件类型：最近听歌记录
 			type: "lastfm",
-			// 是否启用该组件
-			enable: true,
+			// 是否启用该组件（Last.fm 要求 Pro、Spotify 要求 Premium，暂时关闭）
+			enable: false,
 			// 组件位置
 			position: "sticky",
 			// 是否在文章详情页显示
@@ -206,8 +206,8 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 		{
 			// 组件类型：最近听歌记录
 			type: "lastfm",
-			// 是否启用该组件
-			enable: true,
+			// 是否启用该组件（Last.fm 要求 Pro、Spotify 要求 Premium，暂时关闭）
+			enable: false,
 			// 是否在文章详情页显示
 			showOnPostPage: true,
 		},
