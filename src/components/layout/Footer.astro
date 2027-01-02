@@ -5,6 +5,9 @@ import { footerConfig, profileConfig } from "@/config";
 import { url } from "@/utils/url-utils";
 
 const currentYear = new Date().getFullYear();
+const startYear = 2026;
+const copyrightYears =
+	currentYear > startYear ? `${startYear} - ${currentYear}` : `${startYear}`;
 
 // 读取FooterConfig.html文件内容
 let customFooterHtml = "";
@@ -39,7 +42,7 @@ if (footerConfig.enable) {
       {customFooterHtml && <div set:html={customFooterHtml} />}
     </div>
     <div class="m-0.5">
-      &copy; <span id="copyright-year">{currentYear}</span>
+      &copy; <span id="copyright-year">{copyrightYears}</span>
       {profileConfig.name}. All Rights Reserved. /
       <a
         class="transition link text-(--primary) font-medium"
